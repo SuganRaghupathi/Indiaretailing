@@ -1,5 +1,5 @@
 class HomeData {
-  static final List<Map<String, dynamic>> horizontalNews = [
+  static final List<Map<String, String>> horizontalNews = [
     {
       "image": "assets/hori1.png",
       "category": "HOTSPOTS",
@@ -11,13 +11,13 @@ class HomeData {
       "title": "High streets in the city growing rapidly",
     },
   ];
-  static final Map<String, dynamic> featuredNews = {
+  static final Map<String, String> featuredNews = {
     "image": "assets/Big1.png",
     "tag": "IN FOCUS",
     "title":
         "Rahul Gandhi In Manipur: Chopper Ride After Women Protesters Surround Car",
   };
-  static final List<Map<String, dynamic>> smallNewsList = [
+  static final List<Map<String, String>> smallNewsList = [
     {
       "image": "assets/m1.png",
       "category": "SELECT CITYWALK",
@@ -244,3 +244,74 @@ class HomeData {
         "The first shopping centre by the name Lykli is slated to open at Gurugram in 2025 New Delhi: Ingka Group, the parent company of Ikea, on Wednesday announced that it plans to brand its upcoming shopping centres in the country as Lykli.\n\nNew Delhi: Ingka Group, the parent company of Ikea, on Wednesday announced that it plans to brand its upcoming shopping centres in the country as Lykli.\n\nIkea’s sister concern, Ingka Centres, is planning to build a slew of malls in India to tap the growing market for modern retailing in India amid an explosion of global brands heading to India in recent years.",
   };
 }
+
+
+ final Map<String, dynamic> privilegeMembersCorner = {
+  "title": "Privilege Members Corner",
+  "image": "assets/member.png",
+  "description":
+  "India D2C Summit & Awards 2023 Trailblazing Brands and Professionals",
+};
+
+ final Map<String, dynamic> advertisementBanner = {
+  "image": "assets/carad.png",
+};
+
+ final List<Map<String, dynamic>> podcastItems = [
+  {
+    "image": "assets/p1.png",
+    "title":
+    "Simplifying Retail Industry Compliance Management",
+  },
+  {
+    "image": "assets/p2.png",
+    "title":
+    "ABFRL's ethnic wear brand Jaypore enters Hyderabad",
+  },
+  {
+    "image": "assets/p3.png",
+    "title":
+    "Mensa Brands brings home decor brand Folkulture to India",
+  },
+];
+
+ final List<Map<String, dynamic>> categoryTabs = [
+  {
+    "title": "Supply Chain",
+    "active": true,
+  },
+  {
+    "title": "Marketing",
+    "active": false,
+  },
+  {
+    "title": "Technology",
+    "active": false,
+  },
+];
+
+ final List<Map<String, dynamic>> supplyCards = [
+  {
+    "image": "assets/supply1.png",
+    "title":
+    "Ecom Express appoints Ajay Chitkara",
+    "subtitle":
+    "Chitkara, who is at present serving as...",
+  },
+  {
+    "image": "assets/supply2.png",
+    "title":
+    "DTDC sets up super hub",
+    "subtitle":
+    "Spread over 1,75,000 square feet of space...",
+  },
+  {
+    "image": "assets/supply3.png",
+    "title":
+    "KSH Distriparks bolsters its fleet",
+    "subtitle":
+    "With the addition of new vehicles the...",
+  },
+];
+
+
