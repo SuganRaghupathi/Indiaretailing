@@ -1,24 +1,15 @@
+import 'package:first_app/home_data.dart';
 import 'package:flutter/material.dart';
-
 import 'newdetails.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+   const HomeScreen({super.key});
+
+
+
 
   @override
   Widget build(BuildContext context) {
-    final List<Color> topStoryColors = [
-      Colors.red,
-      Colors.blue,
-      Colors.orange,
-    ];
-
-    final List<Color> newsColors = [
-      Colors.green,
-      Colors.purple,
-      Colors.teal,
-    ];
-
     return DefaultTabController(
       length: 4,
       child: Scaffold(
@@ -58,7 +49,7 @@ class HomeScreen extends StatelessWidget {
         ),
         body: TabBarView(
           children: [
-            buildHomeTab(context, topStoryColors, newsColors),
+            buildHomeTab(context),
             const Center(child: Text("Beauty")),
             const Center(child: Text("Food")),
             const Center(child: Text("Business")),
@@ -88,8 +79,6 @@ class HomeScreen extends StatelessWidget {
   }
   Widget buildHomeTab(
       BuildContext context,
-      List<Color> topStoryColors,
-      List<Color> newsColors,
       ) {
     return SingleChildScrollView(
       child: Column(
@@ -103,8 +92,11 @@ class HomeScreen extends StatelessWidget {
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              itemCount: 2,
+              itemCount: HomeData.horizontalNews.length,
               itemBuilder: (context, index) {
+
+                final item = HomeData.horizontalNews[index];
+
                 return Container(
                   width: 300,
                   margin: const EdgeInsets.only(right: 12),
@@ -119,17 +111,18 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+
                   child: Row(
                     children: [
-                      // IMAGE SECTION (30%)
+
+                      // IMAGE SECTION
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(12),
+
                           child: Image.asset(
-                            index == 0
-                                ? 'assets/hori1.png'
-                                : 'assets/ori2.png',
+                            item["image"],
                             width: 90,
                             height: double.infinity,
                             fit: BoxFit.cover,
@@ -141,17 +134,15 @@ class HomeScreen extends StatelessWidget {
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.all(12),
+
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
 
-
-                              const SizedBox(height: 8),
-
-                              const Text(
-                                "HOTSPOTS",
-                                style: TextStyle(
+                              Text(
+                                item["category"],
+                                style: const TextStyle(
                                   color: Colors.red,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
@@ -161,9 +152,7 @@ class HomeScreen extends StatelessWidget {
                               const SizedBox(height: 8),
 
                               Text(
-                                index == 0
-                                    ? "Luxury hotspots: 5 most expensive "
-                                    : "high streets in the..",
+                                item["title"],
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -183,8 +172,12 @@ class HomeScreen extends StatelessWidget {
           ),
 
           const SizedBox(height: 18),
+
           Column(
             children: [
+
+              // ================= BIG FEATURED CARD =================
+
               GestureDetector(
                 onTap: () {
                   Navigator.push(
@@ -194,8 +187,10 @@ class HomeScreen extends StatelessWidget {
                     ),
                   );
                 },
+
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 14),
+
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
                     boxShadow: [
@@ -206,16 +201,20 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
+
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(14),
+
                     child: Stack(
                       children: [
+
                         Image.asset(
-                          'assets/Big1.png',
+                          HomeData.featuredNews["image"],
                           height: 300,
                           width: double.infinity,
                           fit: BoxFit.cover,
                         ),
+
                         Container(
                           height: 300,
                           decoration: BoxDecoration(
@@ -229,35 +228,42 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+
                         Positioned(
                           left: 16,
                           right: 16,
                           bottom: 18,
+
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 10,
                                   vertical: 4,
                                 ),
+
                                 decoration: BoxDecoration(
                                   color: Colors.red,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
-                                child: const Text(
-                                  "IN FOCUS",
-                                  style: TextStyle(
+
+                                child: Text(
+                                  HomeData.featuredNews["tag"],
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ),
+
                               const SizedBox(height: 12),
-                              const Text(
-                                "Rahul Gandhi In Manipur: Chopper Ride After Women Protesters Surround Car",
-                                style: TextStyle(
+
+                              Text(
+                                HomeData.featuredNews["title"],
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 22,
                                   fontWeight: FontWeight.bold,
@@ -275,14 +281,21 @@ class HomeScreen extends StatelessWidget {
 
               const SizedBox(height: 20),
 
+              // ================= SMALL NEWS LIST =================
+
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: 3,
+                itemCount: HomeData.smallNewsList.length,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
+
                 itemBuilder: (context, index) {
+
+                  final item = HomeData.smallNewsList[index];
+
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 14),
+
                     decoration: const BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
@@ -290,17 +303,16 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8),
+
                           child: Image.asset(
-                            index == 0
-                                ? 'assets/m1.png'
-                                : index == 1
-                                ? 'assets/m2.png'
-                                : 'assets/m4.png',
+                            item["image"],
                             width: 110,
                             height: 80,
                             fit: BoxFit.cover,
@@ -313,10 +325,9 @@ class HomeScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+
                               Text(
-                                index == 0
-                                    ? "SELECT CITYWALK"
-                                    : "FOOD & BEVERAGE",
+                                item["category"],
                                 style: const TextStyle(
                                   color: Colors.red,
                                   fontSize: 11,
@@ -327,11 +338,7 @@ class HomeScreen extends StatelessWidget {
                               const SizedBox(height: 6),
 
                               Text(
-                                index == 0
-                                    ? "Wow! Momo Foods enters Bhopal with Wow!"
-                                    : index == 1
-                                    ? "KFC opens another outlet in Punjab"
-                                    : "FNP appoints Ashish Goel",
+                                item["title"],
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w500,
@@ -341,9 +348,9 @@ class HomeScreen extends StatelessWidget {
 
                               const SizedBox(height: 8),
 
-                              const Text(
-                                "# Beverage   #reel stories podcast",
-                                style: TextStyle(
+                              Text(
+                                item["tags"],
+                                style: const TextStyle(
                                   color: Colors.black54,
                                   fontSize: 12,
                                 ),
@@ -359,11 +366,15 @@ class HomeScreen extends StatelessWidget {
 
               const SizedBox(height: 24),
 
+              // ================= TITLE =================
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14),
+
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+
                     const Text(
                       "Latest News",
                       style: TextStyle(
@@ -371,8 +382,10 @@ class HomeScreen extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+
                     Row(
                       children: const [
+
                         Text(
                           "See more",
                           style: TextStyle(
@@ -380,7 +393,9 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
+
                         SizedBox(width: 4),
+
                         Icon(Icons.arrow_forward_ios, size: 12),
                       ],
                     ),
@@ -390,16 +405,24 @@ class HomeScreen extends StatelessWidget {
 
               const SizedBox(height: 16),
 
+              // ================= HORIZONTAL NEWS =================
+
               SizedBox(
                 height: 320,
+
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 14),
-                  itemCount: 2,
+                  itemCount: HomeData.latestNews.length,
+
                   itemBuilder: (context, index) {
+
+                    final item = HomeData.latestNews[index];
+
                     return Container(
                       width: 260,
                       margin: const EdgeInsets.only(right: 14),
+
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
@@ -407,17 +430,18 @@ class HomeScreen extends StatelessWidget {
                           color: Colors.grey.shade300,
                         ),
                       ),
+
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
                           ClipRRect(
                             borderRadius: const BorderRadius.vertical(
                               top: Radius.circular(14),
                             ),
+
                             child: Image.asset(
-                              index == 0
-                                  ? 'assets/horibig2.png'
-                                  : 'assets/horibig2.png',
+                              item["image"],
                               height: 220,
                               width: double.infinity,
                               fit: BoxFit.cover,
@@ -426,13 +450,13 @@ class HomeScreen extends StatelessWidget {
 
                           Padding(
                             padding: const EdgeInsets.all(14),
+
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+
                                 Text(
-                                  index == 0
-                                      ? "Unwrapping the Archies’ reinvention plan"
-                                      : "How AI is enhancing retail experience",
+                                  item["title"],
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500,
@@ -442,9 +466,9 @@ class HomeScreen extends StatelessWidget {
 
                                 const SizedBox(height: 10),
 
-                                const Text(
-                                  "#Lifestyle",
-                                  style: TextStyle(
+                                Text(
+                                  item["tag"],
+                                  style: const TextStyle(
                                     color: Colors.grey,
                                     fontSize: 13,
                                   ),
@@ -461,14 +485,21 @@ class HomeScreen extends StatelessWidget {
 
               const SizedBox(height: 20),
 
+              // ================= BOTTOM NEWS =================
+
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: 2,
+                itemCount: HomeData.bottomNewsList.length,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
+
                 itemBuilder: (context, index) {
+
+                  final item = HomeData.bottomNewsList[index];
+
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 18),
+
                     decoration: const BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
@@ -476,13 +507,13 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+
                         Text(
-                          index == 0
-                              ? "Croma opens 58 outlets in 6, Croma retails more than 16,000"
-                              : "Select Citywalk opens 4 new stores in June",
+                          item["title"],
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w500,
@@ -492,9 +523,9 @@ class HomeScreen extends StatelessWidget {
 
                         const SizedBox(height: 10),
 
-                        const Text(
-                          "These companies created a lot of hype when they listed on the...",
-                          style: TextStyle(
+                        Text(
+                          item["subtitle"],
+                          style: const TextStyle(
                             color: Colors.black54,
                             fontSize: 15,
                             height: 1.5,
@@ -505,18 +536,17 @@ class HomeScreen extends StatelessWidget {
                   );
                 },
               ),
-
-
-
-
             ],
           ),
 
           const SizedBox(height: 24),
 
+
+
           Center(
             child: Column(
               children: [
+
                 const Text(
                   "- Advertisement -",
                   style: TextStyle(
@@ -529,6 +559,7 @@ class HomeScreen extends StatelessWidget {
 
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
+
                   child: Image.asset(
                     'assets/ad.png',
                     width: 320,
@@ -544,24 +575,33 @@ class HomeScreen extends StatelessWidget {
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 14),
             padding: const EdgeInsets.all(16),
+
             decoration: BoxDecoration(
               color: const Color(0xFFFFF1F3),
               borderRadius: BorderRadius.circular(14),
             ),
+
             child: Column(
               children: [
+
+                // ================= HEADER =================
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+
                     Row(
                       children: [
+
                         Container(
                           width: 42,
                           height: 42,
+
                           decoration: BoxDecoration(
                             color: Colors.red,
                             borderRadius: BorderRadius.circular(10),
                           ),
+
                           child: const Center(
                             child: Text(
                               "IR",
@@ -579,6 +619,7 @@ class HomeScreen extends StatelessWidget {
                         const Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+
                             Text(
                               "IR Prime",
                               style: TextStyle(
@@ -603,6 +644,7 @@ class HomeScreen extends StatelessWidget {
 
                     Row(
                       children: const [
+
                         Text(
                           "See more",
                           style: TextStyle(
@@ -610,7 +652,9 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
+
                         SizedBox(width: 4),
+
                         Icon(Icons.arrow_forward_ios, size: 12),
                       ],
                     ),
@@ -619,24 +663,29 @@ class HomeScreen extends StatelessWidget {
 
                 const SizedBox(height: 18),
 
+                // ================= IR PRIME LIST =================
+
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 3,
+                  itemCount: HomeData.irPrimeList.length,
+
                   itemBuilder: (context, index) {
+
+                    final item = HomeData.irPrimeList[index];
+
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 18),
+
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10),
+
                             child: Image.asset(
-                              index == 0
-                                  ? 'assets/s1.png'
-                                  : index == 1
-                                  ? 'assets/s2.png'
-                                  : 'assets/s3.png',
+                              item["image"],
                               width: 82,
                               height: 82,
                               fit: BoxFit.cover,
@@ -648,12 +697,9 @@ class HomeScreen extends StatelessWidget {
                           Expanded(
                             child: Padding(
                               padding: const EdgeInsets.only(top: 8),
+
                               child: Text(
-                                index == 0
-                                    ? "8 retail companies headed by women, These brands are not just famous ..."
-                                    : index == 1
-                                    ? "Joom Marketplace offers a global window for sellers..."
-                                    : "FreshToHome fixing a broken meat market retailing in...",
+                                item["title"],
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500,
@@ -673,14 +719,19 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 24),
 
+// ================= WEB SPECIAL TITLE =================
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const Text(
                       "Web Specials",
                       style: TextStyle(
@@ -694,6 +745,7 @@ class HomeScreen extends StatelessWidget {
                     Container(
                       width: 28,
                       height: 3,
+
                       decoration: BoxDecoration(
                         color: Colors.red,
                         borderRadius: BorderRadius.circular(10),
@@ -704,6 +756,7 @@ class HomeScreen extends StatelessWidget {
 
                 Row(
                   children: const [
+
                     Text(
                       "See more",
                       style: TextStyle(
@@ -711,7 +764,9 @@ class HomeScreen extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
+
                     SizedBox(width: 4),
+
                     Icon(Icons.arrow_forward_ios, size: 12),
                   ],
                 ),
@@ -721,25 +776,34 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 18),
 
+// ================= WEB SPECIAL CARD =================
+
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 14),
+
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
+
               border: Border.all(
                 color: const Color(0xFFEAEAEA),
               ),
             ),
+
             child: Column(
               children: [
+
                 Padding(
                   padding: const EdgeInsets.all(14),
+
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12),
+
                     child: Stack(
                       children: [
+
                         Image.asset(
-                          'assets/special.png',
+                          HomeData.webSpecial["image"],
                           height: 230,
                           width: double.infinity,
                           fit: BoxFit.cover,
@@ -747,6 +811,7 @@ class HomeScreen extends StatelessWidget {
 
                         Container(
                           height: 230,
+
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
@@ -759,13 +824,14 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
 
-                        const Positioned(
+                        Positioned(
                           left: 14,
                           right: 14,
                           bottom: 14,
+
                           child: Text(
-                            "Myntra records close to 100% growth in premium ethnicwear",
-                            style: TextStyle(
+                            HomeData.webSpecial["title"],
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -778,35 +844,35 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
 
+                // ================= WEB SPECIAL LIST =================
+
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 5,
+                  itemCount: HomeData.webSpecialList.length,
+
                   separatorBuilder: (context, index) {
                     return const Divider(
                       height: 1,
                       color: Color(0xFFEAEAEA),
                     );
                   },
+
                   itemBuilder: (context, index) {
-                    final titles = [
-                      "Cinema industry welcomes lowering GST rates",
-                      "Patanjali Ayurved to sell 7% stake in Patanjali",
-                      "Select Citywalk opens 4 new stores in June",
-                      "Govt imposes import restrictions on certain gold",
-                      "Joom Marketplace offers a global window for sellers",
-                    ];
 
                     return Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 18,
                       ),
+
                       child: Row(
                         children: [
+
                           Container(
                             width: 7,
                             height: 7,
+
                             decoration: const BoxDecoration(
                               color: Colors.red,
                               shape: BoxShape.circle,
@@ -817,7 +883,7 @@ class HomeScreen extends StatelessWidget {
 
                           Expanded(
                             child: Text(
-                              titles[index],
+                              HomeData.webSpecialList[index],
                               style: const TextStyle(
                                 fontSize: 17,
                                 height: 1.4,
@@ -835,25 +901,33 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 24),
 
+
+
           SizedBox(
             height: 240,
+
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              itemCount: 2,
+              itemCount: HomeData.trendList.length,
+
               itemBuilder: (context, index) {
+
+                final item = HomeData.trendList[index];
+
                 return Container(
                   width: 240,
                   margin: const EdgeInsets.only(right: 14),
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       ClipRRect(
                         borderRadius: BorderRadius.circular(12),
+
                         child: Image.asset(
-                          index == 0
-                              ? 'assets/trend1.png'
-                              : 'assets/trend2.png',
+                          item["image"],
                           height: 160,
                           width: double.infinity,
                           fit: BoxFit.cover,
@@ -863,9 +937,7 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(height: 12),
 
                       Text(
-                        index == 0
-                            ? "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions"
-                            : "DLF creating new retail experience at France’s Galeries Lafayette",
+                        item["title"],
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
@@ -883,11 +955,16 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 24),
 
+
+          // ================= TRENDING TITLE =================
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 const Text(
                   "Trending",
                   style: TextStyle(
@@ -901,6 +978,7 @@ class HomeScreen extends StatelessWidget {
                 Container(
                   width: 28,
                   height: 3,
+
                   decoration: BoxDecoration(
                     color: Colors.red,
                     borderRadius: BorderRadius.circular(10),
@@ -914,29 +992,40 @@ class HomeScreen extends StatelessWidget {
 
           SizedBox(
             height: 42,
-            child: ListView(
+
+            child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              children: [
-                trendingChip("Rahul Gandhi In Manipur"),
-                trendingChip("Meta"),
-                trendingChip("E-Commerce"),
-                trendingChip("Fashion"),
-                trendingChip("Retail"),
-              ],
+              itemCount: HomeData.trendingList.length,
+
+              itemBuilder: (context, index) {
+
+                return Padding(
+                  padding: const EdgeInsets.only(right: 10),
+
+                  child: trendingChip(
+                    HomeData.trendingList[index],
+                  ),
+                );
+              },
             ),
           ),
 
           const SizedBox(height: 28),
 
+// ================= LEADERS INK TITLE =================
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const Text(
                       "Leaders Ink",
                       style: TextStyle(
@@ -950,6 +1039,7 @@ class HomeScreen extends StatelessWidget {
                     Container(
                       width: 28,
                       height: 3,
+
                       decoration: BoxDecoration(
                         color: Colors.red,
                         borderRadius: BorderRadius.circular(10),
@@ -960,6 +1050,7 @@ class HomeScreen extends StatelessWidget {
 
                 Row(
                   children: const [
+
                     Text(
                       "See more",
                       style: TextStyle(
@@ -967,7 +1058,9 @@ class HomeScreen extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
+
                     SizedBox(width: 4),
+
                     Icon(Icons.arrow_forward_ios, size: 12),
                   ],
                 ),
@@ -977,34 +1070,44 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 18),
 
+// ================= LEADERS INK LIST =================
+
           SizedBox(
             height: 360,
+
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              itemCount: 2,
+              itemCount: HomeData.leadersInkList.length,
+
               itemBuilder: (context, index) {
+
+                final item = HomeData.leadersInkList[index];
+
                 return Container(
                   width: 260,
                   margin: const EdgeInsets.only(right: 14),
+
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(14),
+
                     border: Border.all(
                       color: const Color(0xFFEAEAEA),
                     ),
                   ),
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       ClipRRect(
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(14),
                         ),
+
                         child: Image.asset(
-                          index == 0
-                              ? 'assets/leader1.png'
-                              : 'assets/leader2.png',
+                          item["image"],
                           height: 180,
                           width: double.infinity,
                           fit: BoxFit.cover,
@@ -1013,17 +1116,18 @@ class HomeScreen extends StatelessWidget {
 
                       Padding(
                         padding: const EdgeInsets.all(14),
+
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+
                             Row(
                               children: [
+
                                 CircleAvatar(
                                   radius: 18,
                                   backgroundImage: AssetImage(
-                                    index == 0
-                                        ? 'assets/profile.png'
-                                        : 'assets/profile.png',
+                                    item["profile"],
                                   ),
                                 ),
 
@@ -1031,9 +1135,7 @@ class HomeScreen extends StatelessWidget {
 
                                 Expanded(
                                   child: Text(
-                                    index == 0
-                                        ? "Top 5 iconic Apple stores across the world by design"
-                                        : "Rollercoaster ride of retail industry",
+                                    item["title"],
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w500,
@@ -1048,9 +1150,9 @@ class HomeScreen extends StatelessWidget {
 
                             const SizedBox(height: 16),
 
-                            const Text(
-                              "From a total of around 522 Apple stores across the world...",
-                              style: TextStyle(
+                            Text(
+                              item["description"],
+                              style: const TextStyle(
                                 color: Colors.black54,
                                 fontSize: 15,
                                 height: 1.5,
@@ -1060,9 +1162,7 @@ class HomeScreen extends StatelessWidget {
                             const SizedBox(height: 16),
 
                             Text(
-                              index == 0
-                                  ? "Arundhati Roy"
-                                  : "Vikram Seth",
+                              item["author"],
                               style: const TextStyle(
                                 color: Colors.grey,
                                 fontSize: 14,
@@ -1080,11 +1180,15 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 28),
 
+// ================= RESEARCH TITLE =================
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 const Text(
                   "Research",
                   style: TextStyle(
@@ -1098,6 +1202,7 @@ class HomeScreen extends StatelessWidget {
                 Container(
                   width: 28,
                   height: 3,
+
                   decoration: BoxDecoration(
                     color: Colors.red,
                     borderRadius: BorderRadius.circular(10),
@@ -1109,32 +1214,41 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 18),
 
+
           SizedBox(
             height: 130,
+
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              itemCount: 2,
+              itemCount: HomeData.researchList.length,
+
               itemBuilder: (context, index) {
+
+                final item = HomeData.researchList[index];
+
                 return Container(
                   width: 320,
                   margin: const EdgeInsets.only(right: 14),
                   padding: const EdgeInsets.all(12),
+
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(14),
+
                     border: Border.all(
                       color: const Color(0xFFEAEAEA),
                     ),
                   ),
+
                   child: Row(
                     children: [
+
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
+
                         child: Image.asset(
-                          index == 0
-                              ? 'assets/research.png'
-                              : 'assets/research1.png',
+                          item["image"],
                           width: 90,
                           height: 90,
                           fit: BoxFit.cover,
@@ -1148,10 +1262,9 @@ class HomeScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+
                             Text(
-                              index == 0
-                                  ? "Human touchpoint is extremely important for us,"
-                                  : "Luxury retail sector seeing major growth",
+                              item["title"],
                               style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w500,
@@ -1163,9 +1276,9 @@ class HomeScreen extends StatelessWidget {
 
                             const SizedBox(height: 10),
 
-                            const Text(
-                              "Fashion",
-                              style: TextStyle(
+                            Text(
+                              item["category"],
+                              style: const TextStyle(
                                 color: Colors.red,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
@@ -1183,21 +1296,27 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 28),
 
+
           Container(
             color: Colors.black,
+
             padding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 18,
             ),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+
                         const Text(
                           "IR Video Wall",
                           style: TextStyle(
@@ -1212,6 +1331,7 @@ class HomeScreen extends StatelessWidget {
                         Container(
                           width: 28,
                           height: 3,
+
                           decoration: BoxDecoration(
                             color: Colors.red,
                             borderRadius: BorderRadius.circular(10),
@@ -1222,6 +1342,7 @@ class HomeScreen extends StatelessWidget {
 
                     Row(
                       children: const [
+
                         Text(
                           "See more",
                           style: TextStyle(
@@ -1230,7 +1351,9 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
+
                         SizedBox(width: 4),
+
                         Icon(
                           Icons.arrow_forward_ios,
                           size: 12,
@@ -1245,10 +1368,12 @@ class HomeScreen extends StatelessWidget {
 
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
+
                   child: Stack(
                     children: [
+
                       Image.asset(
-                        'assets/wall.png',
+                        HomeData.videoWall["image"],
                         height: 220,
                         width: double.infinity,
                         fit: BoxFit.cover,
@@ -1257,28 +1382,32 @@ class HomeScreen extends StatelessWidget {
                       Positioned(
                         left: 12,
                         bottom: 12,
+
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
                             vertical: 6,
                           ),
+
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(6),
                           ),
+
                           child: Row(
-                            children: const [
-                              Icon(
+                            children: [
+
+                              const Icon(
                                 Icons.play_arrow,
                                 size: 18,
                                 color: Colors.red,
                               ),
 
-                              SizedBox(width: 4),
+                              const SizedBox(width: 4),
 
                               Text(
-                                "2 mins",
-                                style: TextStyle(
+                                HomeData.videoWall["duration"],
+                                style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -1299,6 +1428,7 @@ class HomeScreen extends StatelessWidget {
           Center(
             child: Column(
               children: [
+
                 const Text(
                   "- Advertisement -",
                   style: TextStyle(
@@ -1311,8 +1441,9 @@ class HomeScreen extends StatelessWidget {
 
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
+
                   child: Image.asset(
-                    'assets/ad1.png',
+                    HomeData.advertisementData["image"],
                     width: 320,
                     fit: BoxFit.cover,
                   ),
@@ -1321,14 +1452,17 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
 
-
           const SizedBox(height: 28),
+
+
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+
                 const Text(
                   "Fashion & Lifestyle",
                   style: TextStyle(
@@ -1339,6 +1473,7 @@ class HomeScreen extends StatelessWidget {
 
                 Row(
                   children: const [
+
                     Text(
                       "See more",
                       style: TextStyle(
@@ -1346,7 +1481,9 @@ class HomeScreen extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
+
                     SizedBox(width: 4),
+
                     Icon(Icons.arrow_forward_ios, size: 12),
                   ],
                 ),
@@ -1356,25 +1493,29 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 18),
 
+
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: 3,
+            itemCount: HomeData.fashionLifestyleList.length,
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             itemBuilder: (context, index) {
+
+              final item = HomeData.fashionLifestyleList[index];
+
               return Container(
                 margin: const EdgeInsets.only(bottom: 18),
+
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
+
                       child: Image.asset(
-                        index == 0
-                            ? 'assets/fashion.png'
-                            : index == 1
-                            ? 'assets/fashion1.png'
-                            : 'assets/fashion2.png',
+                        item["image"],
                         width: 110,
                         height: 110,
                         fit: BoxFit.cover,
@@ -1387,21 +1528,20 @@ class HomeScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
                           RichText(
                             text: TextSpan(
                               children: [
+
                                 TextSpan(
-                                  text: index == 0
-                                      ? "FASHION"
-                                      : index == 1
-                                      ? "SHAILESH"
-                                      : "LIFESTYLE",
+                                  text: item["category"],
                                   style: const TextStyle(
                                     color: Colors.red,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
+
                                 const TextSpan(
                                   text: " | FASHION",
                                   style: TextStyle(
@@ -1416,11 +1556,7 @@ class HomeScreen extends StatelessWidget {
                           const SizedBox(height: 8),
 
                           Text(
-                            index == 0
-                                ? "What makes Fila unique is its attitude and..."
-                                : index == 1
-                                ? "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions"
-                                : "Fashion brand icons: Shailesh Chaturvedi of Arvind Fashions",
+                            item["title"],
                             style: const TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w500,
@@ -1433,11 +1569,7 @@ class HomeScreen extends StatelessWidget {
                           const SizedBox(height: 8),
 
                           Text(
-                            index == 0
-                                ? "The singer-songwriter has been spotted in the hybrid garment..."
-                                : index == 1
-                                ? "The Gucci loafer has been a signature style for 70 years..."
-                                : "BTS attended the 2022 Grammy Awards in complementary...",
+                            item["description"],
                             style: const TextStyle(
                               color: Colors.black54,
                               fontSize: 14,
@@ -1449,9 +1581,9 @@ class HomeScreen extends StatelessWidget {
 
                           const SizedBox(height: 10),
 
-                          const Text(
-                            "#fashion",
-                            style: TextStyle(
+                          Text(
+                            item["tag"],
+                            style: const TextStyle(
                               color: Colors.black54,
                               fontSize: 13,
                             ),
@@ -1467,17 +1599,22 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 28),
 
+
           Container(
             color: const Color(0xFFF7F7F7),
+
             padding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 20,
             ),
+
             child: Column(
               children: [
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+
                     const Text(
                       "Beauty & Wellness",
                       style: TextStyle(
@@ -1488,6 +1625,7 @@ class HomeScreen extends StatelessWidget {
 
                     Row(
                       children: const [
+
                         Text(
                           "See more",
                           style: TextStyle(
@@ -1495,7 +1633,9 @@ class HomeScreen extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
+
                         SizedBox(width: 4),
+
                         Icon(Icons.arrow_forward_ios, size: 12),
                       ],
                     ),
@@ -1507,21 +1647,28 @@ class HomeScreen extends StatelessWidget {
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 4,
+                  itemCount: HomeData.beautyList.length,
+
                   itemBuilder: (context, index) {
+
+                    final item = HomeData.beautyList[index];
+
                     return Container(
                       margin: const EdgeInsets.only(bottom: 18),
+
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
                           Expanded(
                             child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+
                                 RichText(
                                   text: const TextSpan(
                                     children: [
+
                                       TextSpan(
                                         text: "Beauty",
                                         style: TextStyle(
@@ -1530,6 +1677,7 @@ class HomeScreen extends StatelessWidget {
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
+
                                       TextSpan(
                                         text: " • NEWS",
                                         style: TextStyle(
@@ -1544,13 +1692,7 @@ class HomeScreen extends StatelessWidget {
                                 const SizedBox(height: 10),
 
                                 Text(
-                                  index == 0
-                                      ? "Sugar Cosmetics unveils its 200th brand-owned store"
-                                      : index == 1
-                                      ? "Athiya Shetty becomes the face of Just Herbs"
-                                      : index == 2
-                                      ? "Indian stars dazzle at Cannes 2023"
-                                      : "Recode Studios to expand footprint with 5 store...",
+                                  item["title"],
                                   style: const TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.w500,
@@ -1565,14 +1707,9 @@ class HomeScreen extends StatelessWidget {
 
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10),
+
                             child: Image.asset(
-                              index == 0
-                                  ? 'assets/life1.png'
-                                  : index == 1
-                                  ? 'assets/life2.png'
-                                  : index == 2
-                                  ? 'assets/life3.png'
-                                  : 'assets/life4.png',
+                              item["image"],
                               width: 90,
                               height: 90,
                               fit: BoxFit.cover,
@@ -1586,18 +1723,22 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 24,),
-          const SizedBox(height: 28),
+
+          const SizedBox(height: 24),
+
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     const Text(
                       "Food & Beverage",
                       style: TextStyle(
@@ -1611,6 +1752,7 @@ class HomeScreen extends StatelessWidget {
                     Container(
                       width: 28,
                       height: 3,
+
                       decoration: BoxDecoration(
                         color: Colors.red,
                         borderRadius: BorderRadius.circular(10),
@@ -1621,6 +1763,7 @@ class HomeScreen extends StatelessWidget {
 
                 Row(
                   children: const [
+
                     Text(
                       "See more",
                       style: TextStyle(
@@ -1628,7 +1771,9 @@ class HomeScreen extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
+
                     SizedBox(width: 4),
+
                     Icon(Icons.arrow_forward_ios, size: 12),
                   ],
                 ),
@@ -1638,34 +1783,43 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 18),
 
+
           SizedBox(
             height: 280,
+
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              itemCount: 2,
+              itemCount: HomeData.foodList.length,
+
               itemBuilder: (context, index) {
+
+                final item = HomeData.foodList[index];
+
                 return Container(
                   width: 250,
                   margin: const EdgeInsets.only(right: 14),
+
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(14),
+
                     border: Border.all(
                       color: const Color(0xFFEAEAEA),
                     ),
                   ),
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+
                       ClipRRect(
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(14),
                         ),
+
                         child: Image.asset(
-                          index == 0
-                              ? 'assets/food.png'
-                              : 'assets/food1.png',
+                          item["image"],
                           height: 170,
                           width: double.infinity,
                           fit: BoxFit.cover,
@@ -1674,13 +1828,13 @@ class HomeScreen extends StatelessWidget {
 
                       Padding(
                         padding: const EdgeInsets.all(14),
+
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+
                             Text(
-                              index == 0
-                                  ? "Wow! Momo Foods enters Bhopal with Wow! Momo, Wow China"
-                                  : "Barista Coffee opens first cafe in AI",
+                              item["title"],
                               style: const TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w500,
@@ -1690,9 +1844,9 @@ class HomeScreen extends StatelessWidget {
 
                             const SizedBox(height: 10),
 
-                            const Text(
-                              "#Lifestyle",
-                              style: TextStyle(
+                            Text(
+                              item["tag"],
+                              style: const TextStyle(
                                 color: Colors.black54,
                                 fontSize: 13,
                               ),
@@ -1709,19 +1863,24 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 28),
 
+
+
           Container(
             color: const Color(0xFFF7F7F7),
+
             padding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 20,
             ),
-            child:
-            Column(
+
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
                 RichText(
                   text: const TextSpan(
                     children: [
+
                       TextSpan(
                         text: "Ecommerce",
                         style: TextStyle(
@@ -1742,26 +1901,30 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 8),
+                const SizedBox(height: 18),
+
 
                 ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 3,
+                  itemCount: HomeData.ecommerceList.length,
+
                   itemBuilder: (context, index) {
+
+                    final item = HomeData.ecommerceList[index];
+
                     return Container(
                       margin: const EdgeInsets.only(bottom: 18),
+
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10),
+
                             child: Image.asset(
-                              index == 0
-                                  ? 'assets/ecom.png'
-                                  : index == 1
-                                  ? 'assets/ecom1.png'
-                                  : 'assets/ecom2.png',
+                              item["image"],
                               width: 90,
                               height: 90,
                               fit: BoxFit.cover,
@@ -1772,24 +1935,22 @@ class HomeScreen extends StatelessWidget {
 
                           Expanded(
                             child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+
                                 RichText(
                                   text: TextSpan(
                                     children: [
+
                                       TextSpan(
-                                        text: index == 0
-                                            ? "FASHION"
-                                            : index == 1
-                                            ? "SHAILESH"
-                                            : "FASHION",
+                                        text: item["category"],
                                         style: const TextStyle(
                                           color: Colors.red,
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
+
                                       const TextSpan(
                                         text: " | D2C",
                                         style: TextStyle(
@@ -1804,11 +1965,7 @@ class HomeScreen extends StatelessWidget {
                                 const SizedBox(height: 8),
 
                                 Text(
-                                  index == 0
-                                      ? "What makes Fila unique is its attitude and..."
-                                      : index == 1
-                                      ? "Fashion brand icons: Shailesh Chaturvedi"
-                                      : "Fashion brand icons: Shailesh Chaturvedi",
+                                  item["title"],
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500,
@@ -1821,11 +1978,7 @@ class HomeScreen extends StatelessWidget {
                                 const SizedBox(height: 8),
 
                                 Text(
-                                  index == 0
-                                      ? "The singer-songwriter has been spotted..."
-                                      : index == 1
-                                      ? "The Gucci loafer has been a signature..."
-                                      : "BTS attended the 2022 Grammy Awards...",
+                                  item["description"],
                                   style: const TextStyle(
                                     color: Colors.black54,
                                     fontSize: 13,
@@ -1837,9 +1990,9 @@ class HomeScreen extends StatelessWidget {
 
                                 const SizedBox(height: 8),
 
-                                const Text(
-                                  "#fashion",
-                                  style: TextStyle(
+                                Text(
+                                  item["tag"],
+                                  style: const TextStyle(
                                     color: Colors.black54,
                                     fontSize: 12,
                                   ),
@@ -1858,8 +2011,11 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 28),
 
+
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: const Text(
               "Shopping Centres",
               style: TextStyle(
@@ -1868,40 +2024,49 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
+
           const SizedBox(height: 6),
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
+
             child: Container(
               width: 28,
               height: 3,
+
               decoration: BoxDecoration(
                 color: Colors.red,
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
           ),
+
           const SizedBox(height: 18),
+
+
 
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 14),
-            itemCount: 3,
+            itemCount: HomeData.shoppingCentreList.length,
+
             itemBuilder: (context, index) {
+
+              final item = HomeData.shoppingCentreList[index];
+
               return Container(
                 margin: const EdgeInsets.only(bottom: 18),
+
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
+
                       child: Image.asset(
-                        index == 0
-                            ? 'assets/shop.png'
-                            : index == 1
-                            ? 'assets/shop1.png'
-                            : 'assets/shop2.png',
+                        item["image"],
                         width: 110,
                         height: 110,
                         fit: BoxFit.cover,
@@ -1912,12 +2077,13 @@ class HomeScreen extends StatelessWidget {
 
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          RichText(
-                            text: const TextSpan(
+
+                           RichText(
+                            text: TextSpan(
                               children: [
+
                                 TextSpan(
                                   text: "SELECT CITYWALK",
                                   style: TextStyle(
@@ -1926,6 +2092,7 @@ class HomeScreen extends StatelessWidget {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
+
                                 TextSpan(
                                   text: " | LIFESTYLE",
                                   style: TextStyle(
@@ -1940,11 +2107,7 @@ class HomeScreen extends StatelessWidget {
                           const SizedBox(height: 8),
 
                           Text(
-                            index == 0
-                                ? "Select Citywalk opens 4 new stores in June"
-                                : index == 1
-                                ? "Infiniti Mall collaborates with T-Series"
-                                : "DLF creating new retail space in Delhi",
+                            item["title"],
                             style: const TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w500,
@@ -1980,7 +2143,8 @@ class HomeScreen extends StatelessWidget {
               );
             },
           ),
-          SizedBox(height: 24,),
+
+          const SizedBox(height: 24),
         ],
       ),
     );
